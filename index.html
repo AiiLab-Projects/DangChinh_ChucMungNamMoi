@@ -19,7 +19,6 @@
     font-size:clamp(38px,5.2vw,88px);line-height:1.12;color:#ffd978;text-wrap:balance;
   }
   p{margin-top:24px;font-size:clamp(18px,1.9vw,30px);line-height:1.5;text-wrap:balance}
-  .ten{margin-top:12px;font-family:Cambria,Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;color:#ffd978}
   svg{display:block;overflow:visible}
   .mon{width:100%;max-height:92vh;position:relative;z-index:1}
   .dao{position:absolute;top:0;right:0;width:min(36vw,520px)}
@@ -28,6 +27,40 @@
   .item{transform-box:fill-box;transform-origin:center;transition:transform .4s ease-out}
   .item:hover{transform:rotate(-2deg) scale(1.02)}
   .day{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  #thiep{cursor:pointer;outline:none}
+  .thiep-hinh{transform-box:fill-box;transform-origin:center;animation:moi 1.8s ease-in-out infinite}
+  #thiep:hover .thiep-vien,#thiep:focus-visible .thiep-vien{stroke:#fff;stroke-width:4}
+  @keyframes moi{50%{transform:translateY(-4px) scale(1.08)}}
+  dialog{
+    margin:auto;border:0;background:none;color:#7d0a13;overflow:hidden;
+    width:min(90vw,540px);max-width:none;max-height:none;
+  }
+  dialog::backdrop{background:rgba(50,2,8,.78)}
+  .phong-bi{position:relative;padding:0 18px 80px;overflow:hidden}
+  .phong-bi::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:230px;background:#8f0d17;
+    clip-path:polygon(0 80px,50% 0,100% 80px,100% 100%,0 100%);
+  }
+  .to-thiep{
+    position:relative;text-align:center;padding:40px 28px 94px;border-radius:10px 10px 0 0;
+    background:#fff6df;box-shadow:inset 0 0 0 8px #fff6df,inset 0 0 0 10px #d9a441;
+    animation:truot .9s cubic-bezier(.2,.8,.3,1) .15s both;
+  }
+  .to-thiep h2{font-family:Cambria,Georgia,"Times New Roman",serif;font-size:clamp(28px,6vw,40px);line-height:1.2;color:#b3101c}
+  .to-thiep p{margin-top:18px;font-size:clamp(19px,4vw,25px)}
+  .to-thiep .ten{font-family:Cambria,Georgia,"Times New Roman",serif;font-style:italic;font-weight:700}
+  .nap{
+    position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:0 0 12px 12px;
+    background:linear-gradient(#e3322a,#b9131e);clip-path:polygon(0 0,50% 48px,100% 0,100% 100%,0 100%);
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px;
+  }
+  .nap button{
+    font:600 18px "Segoe UI",Arial,sans-serif;color:#7d0a13;background:#ffd978;
+    border:0;border-radius:8px;padding:11px 30px;cursor:pointer;
+  }
+  .nap button:hover{background:#ffe8a8}
+  .nap button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  @keyframes truot{from{transform:translateY(100%)}}
   @media (max-width:760px){
     body{grid-template-columns:minmax(0,1fr);align-content:center;gap:36px;text-align:center;background-position:center}
     .mon{order:-1;max-height:60vh}
@@ -37,7 +70,7 @@
     .den{height:110px}
     .qua{max-width:380px;margin:32px auto 0}
   }
-  @media (prefers-reduced-motion:reduce){.item{transition:none}}
+  @media (prefers-reduced-motion:reduce){.item{transition:none}.thiep-hinh,.to-thiep{animation:none}}
 </style>
 </head>
 <body>
@@ -102,8 +135,7 @@
 </svg>
 <main>
   <h1>Chúc mừng năm mới</h1>
-  <p>Chúc mọi người năm mới dồi dào sức khỏe, sống lâu 1000 tuổi.</p>
-  <p class="ten">Đằng Chính kính chúc</p>
+  <p>Ấn vào tấm thiệp trên tay để mở lời chúc.</p>
   <svg class="qua" viewBox="0 0 430 190" role="img" aria-label="Dưa hấu, bao lì xì, đồng tiền vàng và quả quất">
     <defs>
       <radialGradient id="dua" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#6fae4a"/><stop offset=".55" stop-color="#2f7434"/><stop offset="1" stop-color="#123c1d"/></radialGradient>
@@ -141,7 +173,7 @@
   </svg>
 </main>
 
-<svg class="mon" viewBox="80 150 650 575" role="img" aria-label="Chàng trai mặc áo dài dâng bao lì xì, cây chả và bánh chưng buộc lạt">
+<svg class="mon" viewBox="80 150 650 575" role="group" aria-label="Chàng trai mặc áo dài dâng bao lì xì, cây chả và bánh chưng buộc lạt">
   <defs>
     <linearGradient id="tru" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#5d9440"/><stop offset=".22" stop-color="#a5cc6c"/><stop offset=".55" stop-color="#4c8638"/><stop offset="1" stop-color="#1c4722"/>
@@ -278,13 +310,16 @@
       <path d="M-13 97Q0 101 13 97Q9 111 0 111Q-9 111 -13 97Z" fill="#8e1f22"/>
       <path d="M-10 98.500Q0 101.500 10 98.500L8 102Q0 104 -8 102Z" fill="#fff"/>
 
-      <g transform="translate(0 210)">
-        <rect x="-23" y="-34" width="46" height="66" rx="4" fill="#e3261f" stroke="#ffd978" stroke-width="2"/>
+      <g id="thiep" transform="translate(0 210)" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Mở thiệp chúc Tết">
+        <rect x="-42" y="-44" width="84" height="88" fill="transparent"/>
+        <g class="thiep-hinh">
+        <rect class="thiep-vien" x="-23" y="-34" width="46" height="66" rx="4" fill="#e3261f" stroke="#ffd978" stroke-width="2"/>
         <path d="M-22 -31Q0 -8 22 -31" fill="#b3101c" stroke="#ffd978" stroke-width="1.600"/>
         <circle cy="-19" r="5" fill="#ffd978"/>
         <path d="M0 -5L9 6L0 17L-9 6Z" fill="none" stroke="#ffd978" stroke-width="1.800"/>
+        </g>
       </g>
-      <g id="tay">
+      <g id="tay" pointer-events="none">
         <path d="M-40 134Q-60 140 -66 168L-78 212Q-80 232 -62 238L-34 246L-28 214L-46 208L-34 166Z" fill="#285fb0" stroke="#143269" stroke-width="1.500" stroke-linejoin="round"/>
         <path d="M-35 245L-29 215" stroke="#f5cf6d" stroke-width="5" stroke-linecap="round"/>
         <path d="M-31 219Q-22 214 -13 220Q-9 224 -14 227Q-8 230 -13 234Q-10 239 -18 241Q-28 243 -34 240Z" fill="#f6c49d" stroke="#d3946a" stroke-width="1.200" stroke-linejoin="round"/>
@@ -293,5 +328,30 @@
     </g>
   </g>
 </svg>
+
+<dialog id="hop-thiep" aria-labelledby="tieu-de-thiep">
+  <div class="phong-bi">
+    <div class="to-thiep">
+      <h2 id="tieu-de-thiep">Chúc mừng năm mới</h2>
+      <p>Chúc mọi người năm mới dồi dào sức khỏe, sống lâu 1000 tuổi.</p>
+      <p class="ten">Đằng Chính kính chúc</p>
+    </div>
+    <div class="nap"><button type="button" id="dong-thiep">Đóng thiệp</button></div>
+  </div>
+</dialog>
+
+<script>
+  const thiep = document.getElementById('thiep');
+  const hop = document.getElementById('hop-thiep');
+  thiep.addEventListener('click', () => hop.showModal());
+  thiep.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      hop.showModal();
+    }
+  });
+  document.getElementById('dong-thiep').addEventListener('click', () => hop.close());
+  hop.addEventListener('click', e => { if (e.target === hop) hop.close(); });
+</script>
 </body>
 </html>
