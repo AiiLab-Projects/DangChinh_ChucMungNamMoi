@@ -21,17 +21,59 @@
   p{margin-top:24px;font-size:clamp(18px,1.9vw,30px);line-height:1.5;text-wrap:balance}
   svg{display:block;overflow:visible}
   .mon{width:100%;max-height:92vh;position:relative;z-index:1}
+  .dao{position:absolute;top:0;right:0;width:min(36vw,520px)}
   .item{transform-box:fill-box;transform-origin:center;transition:transform .4s ease-out}
   .item:hover{transform:rotate(-2deg) scale(1.02)}
   .day{fill:none;stroke-linecap:round;stroke-linejoin:round}
   @media (max-width:760px){
     body{grid-template-columns:minmax(0,1fr);align-content:center;gap:36px;text-align:center;background-position:center}
     .mon{order:-1;max-height:60vh}
+    .dao{width:56vw}
   }
   @media (prefers-reduced-motion:reduce){.item{transition:none}}
 </style>
 </head>
 <body>
+<svg class="dao" viewBox="0 0 420 240" aria-hidden="true">
+  <defs>
+    <radialGradient id="canh" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="22">
+      <stop offset="0" stop-color="#e8527c"/><stop offset=".45" stop-color="#f994b0"/><stop offset="1" stop-color="#ffd3dd"/>
+    </radialGradient>
+    <path id="c1" d="M0 0C-13 -6 -13 -20 -3 -22L0 -19L3 -22C13 -20 13 -6 0 0Z"/>
+    <g id="hoa">
+      <g fill="url(#canh)">
+        <use href="#c1"/><use href="#c1" transform="rotate(72)"/><use href="#c1" transform="rotate(144)"/>
+        <use href="#c1" transform="rotate(216)"/><use href="#c1" transform="rotate(288)"/>
+      </g>
+      <path d="M0 0L0 -9M0 0L8 -4M0 0L6 7M0 0L-6 7M0 0L-8 -4" stroke="#b3214e" stroke-width="1"/>
+      <g fill="#ffdc73"><circle r="2.6"/><circle cy="-10" r="1.7"/><circle cx="9" cy="-4" r="1.7"/><circle cx="6" cy="8" r="1.7"/><circle cx="-6" cy="8" r="1.7"/><circle cx="-9" cy="-4" r="1.7"/></g>
+    </g>
+    <g id="nu"><path d="M0 8C-9 4 -8 -7 0 -11C8 -7 9 4 0 8Z" fill="#f77f9f"/><path d="M-6 4Q0 -1 6 4L0 10Z" fill="#6d2a24"/></g>
+    <path id="lo" d="M0 0Q9 -12 28 -10Q18 4 0 0Z" fill="#8fbf5a"/>
+  </defs>
+  <g fill="none" stroke="#4a1b17" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="11" d="M430 38Q370 48 325 78"/>
+    <path stroke-width="7" d="M325 78Q270 88 222 74"/>
+    <path stroke-width="4.5" d="M222 74Q160 60 104 78"/>
+    <path stroke-width="5" d="M330 75Q305 120 262 150"/>
+    <path stroke-width="3" d="M262 150Q240 164 226 190M190 67Q168 40 138 30M375 54Q378 96 356 134"/>
+  </g>
+  <use href="#lo" transform="translate(238 76) rotate(-40)"/>
+  <use href="#lo" transform="translate(290 128) rotate(50)"/>
+  <use href="#lo" transform="translate(150 66) rotate(200)"/>
+  <use href="#lo" transform="translate(372 100) rotate(20)"/>
+  <use href="#hoa" transform="translate(318 74) scale(1.45)"/>
+  <use href="#hoa" transform="translate(272 96) rotate(25) scale(1.05)"/>
+  <use href="#hoa" transform="translate(212 66) rotate(-18) scale(1.3)"/>
+  <use href="#hoa" transform="translate(262 152) rotate(40) scale(1.2)"/>
+  <use href="#hoa" transform="translate(358 132) rotate(12) scale(1.05)"/>
+  <use href="#hoa" transform="translate(385 40) rotate(30) scale(1.25)"/>
+  <use href="#hoa" transform="translate(152 66) rotate(8) scale(.85)"/>
+  <use href="#nu" transform="translate(100 78) rotate(-80)"/>
+  <use href="#nu" transform="translate(134 27) rotate(-60)"/>
+  <use href="#nu" transform="translate(225 196) rotate(200)"/>
+</svg>
+
 <main>
   <h1>Chúc mừng năm mới</h1>
   <p>Chúc mọi người năm mới dồi dào sức khỏe, sống lâu 1000 tuổi.</p>
