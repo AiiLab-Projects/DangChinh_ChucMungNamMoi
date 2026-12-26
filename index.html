@@ -13,7 +13,7 @@
     display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
     align-items:center;gap:3vw;padding:4vh 5vw;
   }
-  main{position:relative;z-index:1}
+  main{position:relative;z-index:1;margin-top:10vh}
   h1{
     font-family:Cambria,Georgia,"Times New Roman",serif;
     font-size:clamp(38px,5.2vw,88px);line-height:1.12;color:#ffd978;text-wrap:balance;
@@ -23,6 +23,7 @@
   .mon{width:100%;max-height:92vh;position:relative;z-index:1}
   .dao{position:absolute;top:0;right:0;width:min(36vw,520px)}
   .den{position:absolute;top:0;left:4vw;height:min(19vh,170px)}
+  .qua{width:100%;max-width:460px;margin-top:36px}
   .item{transform-box:fill-box;transform-origin:center;transition:transform .4s ease-out}
   .item:hover{transform:rotate(-2deg) scale(1.02)}
   .day{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -31,7 +32,9 @@
     .mon{order:-1;max-height:60vh}
     body{padding-top:130px}
     .dao{width:min(50vw,230px)}
+    main{margin-top:0}
     .den{height:110px}
+    .qua{max-width:380px;margin:32px auto 0}
   }
   @media (prefers-reduced-motion:reduce){.item{transition:none}}
 </style>
@@ -80,7 +83,7 @@
 <svg class="den" viewBox="0 0 230 190" aria-hidden="true">
   <defs>
     <radialGradient id="dl" cx=".5" cy=".5" r=".6">
-      <stop offset="0" stop-color="#ffb648"/><stop offset=".45" stop-color="#f0492f"/><stop offset="1" stop-color="#b3101c"/>
+      <stop offset="0" stop-color="#ffb648"/><stop offset=".5" stop-color="#f6602f"/><stop offset="1" stop-color="#e2331f"/>
     </radialGradient>
     <radialGradient id="toa"><stop offset="0" stop-color="#ffb74d" stop-opacity=".5"/><stop offset="1" stop-color="#ffb74d" stop-opacity="0"/></radialGradient>
     <g id="long">
@@ -99,6 +102,41 @@
 <main>
   <h1>Chúc mừng năm mới</h1>
   <p>Chúc mọi người năm mới dồi dào sức khỏe, sống lâu 1000 tuổi.</p>
+  <svg class="qua" viewBox="0 0 430 190" role="img" aria-label="Dưa hấu, bao lì xì, đồng tiền vàng và quả quất">
+    <defs>
+      <radialGradient id="dua" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#6fae4a"/><stop offset=".55" stop-color="#2f7434"/><stop offset="1" stop-color="#123c1d"/></radialGradient>
+      <linearGradient id="bao" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4483b"/><stop offset="1" stop-color="#c3141f"/></linearGradient>
+      <linearGradient id="vang" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe59a"/><stop offset="1" stop-color="#d99a26"/></linearGradient>
+      <radialGradient id="quat" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#f7941e"/><stop offset="1" stop-color="#c85a0a"/></radialGradient>
+      <g id="xu"><circle r="17" fill="#a86d12" cy="2.500"/><circle r="17" fill="url(#vang)"/><circle r="13.500" fill="none" stroke="#a86d12" stroke-width="1.300"/><rect x="-4.500" y="-4.500" width="9" height="9" fill="#8c1118" stroke="#a86d12"/></g>
+      <g id="trai-quat"><circle r="17" fill="url(#quat)"/><path d="M0 -15Q6 -32 24 -29Q18 -14 0 -15Z" fill="#69a544"/><path d="M0 -15Q-10 -28 -24 -22Q-14 -11 0 -15Z" fill="#4a8637"/></g>
+    </defs>
+    <ellipse cx="215" cy="176" rx="205" ry="11" fill="#42030a" opacity=".5"/>
+    <g>
+      <ellipse cx="88" cy="102" rx="82" ry="74" fill="url(#dua)"/>
+      <path d="M88 28Q70 60 78 102T88 176M88 28Q30 50 34 102T88 176M88 28Q-6 62 12 118M88 28Q118 60 110 102T88 176M88 28Q150 50 144 102T88 176M88 28Q180 62 164 118" fill="none" stroke="#0f3319" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M88 30Q86 14 100 8" fill="none" stroke="#7d9a45" stroke-width="5" stroke-linecap="round"/>
+      <path d="M88 62L128 102L88 142L48 102Z" fill="#d8202a" stroke="#ffd978" stroke-width="3" stroke-linejoin="round"/>
+      <text x="88" y="110" text-anchor="middle" font-family="Cambria,Georgia,serif" font-weight="700" font-size="24" fill="#ffe08a">Phúc</text>
+    </g>
+    <g transform="translate(292 98) rotate(14)">
+      <rect x="-37" y="-62" width="74" height="124" rx="6" fill="url(#vang)" stroke="#a86d12"/>
+      <path d="M-37 -56L0 -24L37 -56" fill="none" stroke="#a86d12" stroke-width="1.500"/>
+      <circle cy="-22" r="11" fill="#d8202a"/>
+    </g>
+    <g transform="translate(226 100) rotate(-9)">
+      <rect x="-37" y="-62" width="74" height="124" rx="6" fill="url(#bao)" stroke="#ffd978" stroke-width="2"/>
+      <path d="M-36 -56Q0 -14 36 -56" fill="#a90f1a" stroke="#ffd978" stroke-width="2"/>
+      <circle cy="-33" r="8" fill="url(#vang)"/>
+      <text y="22" text-anchor="middle" font-family="Cambria,Georgia,serif" font-weight="700" font-size="28" fill="#ffe08a">Lộc</text>
+      <path d="M-22 40H22" stroke="#ffd978" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <use href="#trai-quat" transform="translate(372 157)"/>
+    <use href="#trai-quat" transform="translate(404 161) scale(.85)"/>
+    <use href="#xu" transform="translate(286 160)"/>
+    <use href="#xu" transform="translate(326 162)"/>
+    <use href="#xu" transform="translate(306 142)"/>
+  </svg>
 </main>
 
 <svg class="mon" viewBox="80 150 650 575" role="img" aria-label="Cây chả và bánh chưng buộc lạt">
