@@ -32,8 +32,8 @@
   #thiep:hover .thiep-vien,#thiep:focus-visible .thiep-vien{stroke:#fff;stroke-width:4}
   @keyframes moi{50%{transform:translateY(-4px) scale(1.08)}}
   dialog{
-    margin:auto;border:0;background:none;color:#7d0a13;overflow:hidden;
-    width:min(90vw,540px);max-width:none;max-height:none;
+    margin:auto;border:0;background:none;color:#7d0a13;
+    width:min(90vw,540px);max-width:none;max-height:96vh;overflow-y:auto;
   }
   dialog::backdrop{background:rgba(50,2,8,.78)}
   .phong-bi{position:relative;padding:0 18px 80px;overflow:hidden}
@@ -49,6 +49,9 @@
   .to-thiep h2{font-family:Cambria,Georgia,"Times New Roman",serif;font-size:clamp(28px,6vw,40px);line-height:1.2;color:#b3101c}
   .to-thiep p{margin-top:18px;font-size:clamp(19px,4vw,25px)}
   .to-thiep .ten{font-family:Cambria,Georgia,"Times New Roman",serif;font-style:italic;font-weight:700}
+  .nhac{width:min(100%,340px);height:200px;margin:22px auto 0}
+  .nhac iframe{display:block;width:100%;height:100%;border:0;border-radius:8px}
+  .nhac a{color:#b3101c;font-size:18px}
   .nap{
     position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:0 0 12px 12px;
     background:linear-gradient(#e3322a,#b9131e);clip-path:polygon(0 0,50% 48px,100% 0,100% 100%,0 100%);
@@ -69,6 +72,14 @@
     main{margin-top:0}
     .den{height:110px}
     .qua{max-width:380px;margin:32px auto 0}
+  }
+  @media (max-height:660px){
+    .phong-bi{padding-bottom:54px}
+    .to-thiep{padding:22px 24px 64px}
+    .to-thiep h2{font-size:28px}
+    .to-thiep p{margin-top:8px;font-size:18px}
+    .nhac{margin-top:12px}
+    .nap{height:110px;padding-bottom:12px}
   }
   @media (prefers-reduced-motion:reduce){.item{transition:none}.thiep-hinh,.to-thiep{animation:none}}
 </style>
@@ -335,6 +346,7 @@
       <h2 id="tieu-de-thiep">Chúc mừng năm mới</h2>
       <p>Chúc mọi người năm mới dồi dào sức khỏe, sống lâu 1000 tuổi.</p>
       <p class="ten">Đằng Chính kính chúc</p>
+      <div class="nhac" id="nhac"></div>
     </div>
     <div class="nap"><button type="button" id="dong-thiep">Đóng thiệp</button></div>
   </div>
@@ -343,11 +355,22 @@
 <script>
   const thiep = document.getElementById('thiep');
   const hop = document.getElementById('hop-thiep');
-  thiep.addEventListener('click', () => hop.showModal());
+  const nhac = document.getElementById('nhac');
+  const video = 'AM7HHe3XdBw';
+  function moThiep() {
+    if (hop.open) return;
+    // YouTube không phát được khi trang mở trực tiếp từ file://
+    nhac.innerHTML = location.protocol === 'file:'
+      ? `<a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener">Nghe nhạc trên YouTube</a>`
+      : `<iframe src="https://www.youtube.com/embed/${video}?autoplay=1&loop=1&playlist=${video}&playsinline=1" title="Nhạc nền từ YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    hop.showModal();
+  }
+  hop.addEventListener('close', () => { nhac.innerHTML = ''; });
+  thiep.addEventListener('click', moThiep);
   thiep.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      hop.showModal();
+      moThiep();
     }
   });
   document.getElementById('dong-thiep').addEventListener('click', () => hop.close());
