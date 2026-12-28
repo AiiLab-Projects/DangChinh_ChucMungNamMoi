@@ -357,13 +357,21 @@
   const hop = document.getElementById('hop-thiep');
   const nhac = document.getElementById('nhac');
   const video = 'AM7HHe3XdBw';
+  const audio = new Audio('./nhac-nen.mp3');
+  audio.loop = true;
+
   function moThiep() {
     if (hop.open) return;
-    // YouTube không phát được khi trang mở trực tiếp từ file://
-    nhac.innerHTML = location.protocol === 'file:'
-      ? `<a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener">Nghe nhạc trên YouTube</a>`
-      : `<iframe src="https://www.youtube.com/embed/${video}?autoplay=1&loop=1&playlist=${video}&playsinline=1" title="Nhạc nền từ YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+
+    audio.play().catch(() => {
+      nhac.innerHTML = `<button type="button" onclick="batNhac()">Bật nhạc nền</button>`;
+    });
+
     hop.showModal();
+  }
+
+  function batNhac() {
+    audio.play();
   }
   hop.addEventListener('close', () => { nhac.innerHTML = ''; });
   thiep.addEventListener('click', moThiep);
